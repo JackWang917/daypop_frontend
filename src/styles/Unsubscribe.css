@@ -1,0 +1,477 @@
+/* ===== Unsubscribe Page ===== */
+.unsub-container {
+    width: 50%;
+    margin: 0 auto;
+    padding: 0 0 3rem;
+    background: #f8f9fc;
+    flex: 1;
+}
+
+.unsub-hero {
+    text-align: center;
+    padding: 2.5rem 2rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #6B8DD6 100%);
+    background-size: 200% 200%;
+    animation: unsubGradient 8s ease infinite;
+    color: white;
+    margin: 0 0 2.5rem;
+}
+
+@keyframes unsubGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.unsub-hero h1 {
+    font-size: 2.8rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.unsub-hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin: 0;
+    font-weight: 300;
+}
+
+.unsub-card {
+    background: white;
+    border-radius: 16px;
+    padding: 3rem;
+    box-shadow: 0 4px 24px rgba(102, 126, 234, 0.1);
+    border: 1px solid #e8e8f8;
+}
+
+.unsub-error {
+    background: #fff5f5;
+    color: #c53030;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+    border-left: 4px solid #fc8181;
+    font-size: 0.9rem;
+}
+
+.unsub-step {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Email Input Step ===== */
+.unsub-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.unsub-label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 0.5rem;
+}
+
+.unsub-input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: 2px solid #e2e4f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.unsub-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* ===== Buttons ===== */
+.unsub-btn-primary {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+    font-family: inherit;
+}
+
+.unsub-btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(102, 126, 234, 0.45);
+}
+
+.unsub-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.unsub-btn-danger {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #fc8181 0%, #c53030 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(197, 48, 48, 0.3);
+    font-family: inherit;
+    margin-top: 1rem;
+}
+
+.unsub-btn-danger:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(197, 48, 48, 0.45);
+}
+
+.unsub-btn-danger:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.unsub-btn-secondary {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.unsub-btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+    color: white;
+}
+
+.unsub-btn-link {
+    background: none;
+    border: none;
+    color: #667eea;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-top: 0.75rem;
+    font-family: inherit;
+    text-decoration: underline;
+}
+
+.unsub-btn-link:hover {
+    opacity: 0.7;
+}
+
+.unsub-btn-link:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.unsub-btn-cancel {
+    display: block;
+    text-align: center;
+    margin-top: 0.75rem;
+    color: #718096;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.unsub-btn-cancel:hover {
+    color: #2d3748;
+}
+
+/* ===== Subscription List ===== */
+.unsub-select-all {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #eef0f6;
+}
+
+.unsub-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #718096;
+    font-weight: 500;
+}
+
+.unsub-checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #667eea;
+    cursor: pointer;
+}
+
+.unsub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.unsub-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 2px solid #e2e4f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.unsub-item:hover {
+    border-color: #667eea;
+    background: #fafaff;
+}
+
+.unsub-item-selected {
+    border-color: #fc8181;
+    background: #fff5f5;
+}
+
+.unsub-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #c53030;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.unsub-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.unsub-item-topic {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2d3748;
+    word-break: break-word;
+}
+
+.unsub-item-time {
+    font-size: 0.82rem;
+    color: #a0aec0;
+}
+
+.unsub-empty {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.unsub-empty p {
+    color: #718096;
+    margin: 0 0 1.5rem;
+    font-size: 1rem;
+}
+
+/* ===== Editable List ===== */
+.unsub-item-editable {
+    cursor: default;
+    align-items: center;
+}
+
+.unsub-item-editable .unsub-item-info {
+    gap: 0.5rem;
+}
+
+.unsub-edit-topic {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1.5px solid #e2e4f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: #2d3748;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.unsub-edit-topic:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.15);
+}
+
+.unsub-edit-time {
+    width: auto;
+    padding: 0.4rem 0.6rem;
+    border: 1.5px solid #e2e4f0;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    color: #4a5568;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.unsub-edit-time:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.unsub-btn-remove {
+    flex-shrink: 0;
+    padding: 0.5rem 0.85rem;
+    background: none;
+    color: #c53030;
+    border: 1.5px solid #fc8181;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.unsub-btn-remove:hover:not(:disabled) {
+    background: #fff5f5;
+    border-color: #c53030;
+}
+
+.unsub-btn-remove:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.unsub-success-msg {
+    background: #f0fff4;
+    color: #276749;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+    border-left: 4px solid #48bb78;
+    font-size: 0.9rem;
+}
+
+/* ===== Verification Code Step ===== */
+.unsub-code-step {
+    align-items: center;
+    text-align: center;
+}
+
+.unsub-code-title {
+    font-size: 1.3rem;
+    color: #2d3748;
+    margin: 0 0 0.5rem;
+}
+
+.unsub-code-desc {
+    color: #718096;
+    font-size: 0.95rem;
+    margin: 0 0 1.5rem;
+}
+
+.unsub-code-input {
+    width: 240px;
+    padding: 1.25rem;
+    border: 2px solid #e2e4f0;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 6px;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.unsub-code-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* ===== Success Step ===== */
+.unsub-success {
+    align-items: center;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.unsub-success-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    box-shadow: 0 4px 16px rgba(72, 187, 120, 0.3);
+}
+
+.unsub-success h2 {
+    color: #2d3748;
+    font-size: 1.5rem;
+    margin: 0 0 0.75rem;
+}
+
+.unsub-success p {
+    color: #718096;
+    margin: 0 0 1.5rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    .unsub-container {
+        width: 95%;
+        padding: 0 0 1.5rem;
+    }
+
+    .unsub-hero {
+        margin: 0 0 1.5rem;
+        padding: 2rem 1rem 1.5rem;
+    }
+
+    .unsub-hero h1 {
+        font-size: 2rem;
+    }
+
+    .unsub-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .unsub-code-input {
+        width: 200px;
+    }
+
+    .unsub-item-editable {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    .unsub-btn-remove {
+        align-self: flex-end;
+    }
+}
