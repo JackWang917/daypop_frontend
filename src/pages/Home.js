@@ -24,30 +24,6 @@ function localTimeToUtc(localHHmm) {
     return `${utcH}:${utcM}`;
 }
 
-// Generate time slots from 09:00 to 21:00 every 10 minutes
-function generateTimeSlots() {
-    const en = [];
-    const cn = [];
-    for (let h = 7; h <= 22; h++) {
-        const value = `${String(h).padStart(2, '0')}:00`;
-        // EN: 12-hour AM/PM format
-        const period = h < 12 ? 'AM' : 'PM';
-        const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
-        const enLabel = `${h12}:00 ${period}`;
-        en.push({ value, label: enLabel });
-        // CN: Chinese period labels
-        let cnPeriod;
-        if (h < 12) cnPeriod = '上午';
-        else if (h === 12) cnPeriod = '中午';
-        else if (h < 18) cnPeriod = '下午';
-        else cnPeriod = '晚上';
-        cn.push({ value, label: `${cnPeriod} ${value}` });
-    }
-    return { en, cn };
-}
-
-const DELIVER_TIMES = generateTimeSlots();
-
 const T = {
     en: {
         heroSubtitle: 'Subscribe to any topic and get AI-curated updates delivered to your inbox every day.',
@@ -98,7 +74,8 @@ class Home extends React.Component {
         super(props);
         this.state = {
             topic: '',
-            deliverTime: '09:00',
+            deliverHour: '09',
+            deliverMinute: '00',
             email: '',
             submitting: false,
             success: false,
@@ -138,7 +115,8 @@ class Home extends React.Component {
 
     handleSubmit = async (e) => {
         e.preventDefault();
-        const { topic, deliverTime, email } = this.state;
+        const { topic, deliverHour, deliverMinute, email } = this.state;
+        const deliverTime = `${deliverHour}:${deliverMinute}`;
         const lang = this.props.lang || 'en';
         const t = T[lang];
 
@@ -245,10 +223,9 @@ class Home extends React.Component {
     }
 
     render() {
-        const { topic, deliverTime, email, submitting, success, successMessage, error, isRecording } = this.state;
+        const { topic, deliverHour, deliverMinute, email, submitting, success, successMessage, error, isRecording } = this.state;
         const lang = this.props.lang || 'en';
         const t = T[lang];
-        const times = DELIVER_TIMES[lang];
 
         return (
             <div className="home-container">
@@ -314,16 +291,31 @@ class Home extends React.Component {
 
                             <div className="form-group">
                                 <label className="form-label">{t.deliverTimeLabel}</label>
-                                <select
-                                    className="form-select"
-                                    value={deliverTime}
-                                    onChange={e => this.setState({ deliverTime: e.target.value })}
-                                    disabled={submitting}
-                                >
-                                    {times.map(t => (
-                                        <option key={t.value} value={t.value}>{t.label}</option>
-                                    ))}
-                                </select>
+                                <div className="time-picker-row">
+                                    <select
+                                        className="form-select time-select"
+                                        value={deliverHour}
+                                        onChange={e => this.setState({ deliverHour: e.target.value })}
+                                        disabled={submitting}
+                                    >
+                                        {Array.from({ length: 24 }, (_, i) => {
+                                            const v = String(i).padStart(2, '0');
+                                            return <option key={v} value={v}>{v}</option>;
+                                        })}
+                                    </select>
+                                    <span className="time-separator">:</span>
+                                    <select
+                                        className="form-select time-select"
+                                        value={deliverMinute}
+                                        onChange={e => this.setState({ deliverMinute: e.target.value })}
+                                        disabled={submitting}
+                                    >
+                                        {[0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(i => {
+                                            const v = String(i).padStart(2, '0');
+                                            return <option key={v} value={v}>{v}</option>;
+                                        })}
+                                    </select>
+                                </div>
                             </div>
 
                             <div className="form-group">

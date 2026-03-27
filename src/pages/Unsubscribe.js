@@ -349,7 +349,7 @@ class Unsubscribe extends React.Component {
         }
 
         if (changes.length === 0) {
-            this.setState({ error: t.noChanges });
+            this.setState({ successMsg: t.successTitle, error: null });
             return;
         }
 
